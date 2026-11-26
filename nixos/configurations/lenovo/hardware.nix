@@ -46,18 +46,27 @@
     kernelModules = [
       "kvm-amd"
       "cryptd"
+      "v4l2loopback"
     ];
     kernelPackages = pkgs.linuxPackages_zen;
-    extraModulePackages = [ ];
+    extraModulePackages = [ 
+      config.boot.kernelPackages.v4l2loopback
+    ];
     extraModprobeConfig = ''
       # RTL8852BE (rtw89): firmware под нагрузкой не выходит из LPS + глючный
       # Lenovo BIOS по PCIe power management. См. ubuntu bug 2145121.
       options rtw89_core disable_ps_mode=y
       options rtw89_pci disable_aspm_l1=y disable_aspm_l1ss=y disable_clkreq=y
+      # настройка виртуальной камеры OBS
+      options v4l2loopback devices=1 video_nr=0 card_label="OBS Virtual Camera" exclusive_caps=1
     '';
     kernelParams = [
       "8250.nr_uarts=0" # disable legacy COM ports (-load time)
       "pcie_aspm=off"
+      # 780M берёт память из GTT (общий пул с CPU). По умолчанию лимит = половина
+      # RAM (~15.3 GiB), из-за чего ComfyUI упирается в OOM. Единица — страницы 4 KiB.
+      # amdgpu.gttsize устарел, актуальный параметр — ttm.pages_limit.
+      "ttm.pages_limit=6291456" # 24 GiB
     ];
     resumeDevice = "/dev/nixos/swap";
     blacklistedKernelModules = [ "ideapad_laptop" ];

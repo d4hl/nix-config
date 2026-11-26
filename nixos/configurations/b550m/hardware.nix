@@ -124,6 +124,24 @@ in
     package = pkgs.openrgb-with-all-plugins;
   };
 
+  # Профиль "off" (все 17 LED в Static/000000), снятый из GUI OpenRGB,
+  # кладём в StateDirectory сервера... и применяем отдельным юнитом.
+  systemd.services.openrgb.preStart = ''
+    install -Dm444 ${./openrgb/off.json} /var/lib/OpenRGB/profiles/off.json
+  '';
+
+  # Через SDK-сервер (--client) профиль не применяется (0 ioctl в hidraw),
+  # поэтому гасим напрямую --noautoconnect и с конфигом из /var/lib/OpenRGB.
+  systemd.services.rgb-off = {
+    description = "Apply OpenRGB 'off' profile to motherboard RGB";
+    after = [ "openrgb.service" ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${lib.getExe pkgs.openrgb-with-all-plugins} --noautoconnect --config /var/lib/OpenRGB -p off";
+    };
+  };
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware = {
     cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

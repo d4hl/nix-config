@@ -41,7 +41,8 @@ local configs = {
             output   = "eDP-1",
             mode     = "2880x1800@120",
             scale    = 1.5,
-            bitdepth = 10,
+            bitdepth = 8,
+            cm       = "srgb",
         },
     },
 }
@@ -156,6 +157,10 @@ hl.config({
         allow_tearing = true,
         layout = "scrolling",
     },
+    render = {
+        cm_auto_hdr = 0,
+    },
+
 
     decoration = {
         rounding = 5,
@@ -166,7 +171,7 @@ hl.config({
         shadow = {
             enabled = true,
             range = 50,
-            render_power = 5,
+            render_power = 4,
             offset = { 1, 1 },
             color = "#06060677",
         },
@@ -189,7 +194,17 @@ hl.config({
 
     dwindle = { preserve_split = true, smart_split = false },
     xwayland = { force_zero_scaling = true },
-    misc = { force_default_wallpaper = -1, disable_hyprland_logo = false, vrr = true },
+    misc = {
+        force_default_wallpaper = 0,
+        background_color = 0x000000,
+        disable_hyprland_logo = true,
+        disable_splash_rendering = true,
+        vrr = true,
+    },
+    ecosystem = {
+        no_update_news = true,
+        no_donation_nag = true,
+    },
 
     input = {
         kb_layout = "us, ru",
@@ -221,6 +236,9 @@ elseif shell == "dms" then
     hl.bind(cat({ mainMod, "v" }), hl.dsp.exec_cmd("dms ipc clipboard toggle"))
 end
 
+-- Keyboard sound effects (home/modules/keysounds)
+hl.bind(cat({ mainMod, "SHIFT + m" }), hl.dsp.exec_cmd("keysoundsd toggle"))
+
 -- Apps
 hl.bind(cat({ mainMod, "Return" }), hl.dsp.exec_cmd(terminal))
 hl.bind(cat({ mainMod, "Q" }), hl.dsp.window.close())
@@ -250,7 +268,7 @@ hl.bind(cat({ mainMod, "SHIFT", "h" }), hl.dsp.window.move({ direction = "left" 
 hl.bind(cat({ mainMod, "SHIFT", "l" }), hl.dsp.window.move({ direction = "right" }))
 hl.bind(cat({ mainMod, "SHIFT", "k" }), hl.dsp.window.move({ direction = "up" }))
 hl.bind(cat({ mainMod, "SHIFT", "j" }), hl.dsp.window.move({ direction = "down" }))
-hl.bind("F11", hl.dsp.window.fullscreen("fullscreen", "toggle"))
+hl.bind("F11", hl.dsp.window.fullscreen({ "fullscreen" }))
 
 -- Resize
 -- hl.bind(cat({ mainMod, "ALT", "h" }), hl.dsp.window.resize({ x = -50, y = 0, relative = true }))
@@ -299,6 +317,14 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO
     { locked = true, repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
+
+-- Media transport keys (bluetooth headset AVRCP buttons, keyboards with media keys)
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioStop", hl.dsp.exec_cmd("playerctl stop"), { locked = true })
+
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s 10%+"), { locked = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 10%-"), { locked = true })
 
@@ -321,7 +347,9 @@ local satty =
     '--output-filename ~/Pictures/Screenshots/satty-$(date "+%Y%m%d-%H:%M:%S").png'
 
 local ocr_region = 'set -o pipefail; ' ..
-    shot_region .. ' | ' ..
+    'geometry="$(slurp)" && ' ..
+    '[ -n "$geometry" ] && ' ..
+    'grim -g "$geometry" - | ' ..
     ocr .. ' 2>/dev/null | ' ..
     copy_text .. ' && ' ..
     notify .. ' "OCR" "Text copied to clipboard" || ' ..

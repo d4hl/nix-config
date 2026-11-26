@@ -43,14 +43,17 @@
       i18n.enable = true;
       rocm = {
         enable = true;
-        hsaOverrideGfxVersion = "11.0.0";
+        hsaOverrideGfxVersion = "11.0.3";
       };
       nix-ld.enable = true;
     };
 
     ##### NETWORKING #####
     networking = {
-      networkmanager.enable = true;
+      networkmanager = {
+        enable = true;
+        wifi.powersave = false;
+      };
       firewall.enable = false;
     };
 
@@ -122,8 +125,18 @@
         enable = true;
         settings = {
           # Процессор и платформа
-          CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-          PLATFORM_PROFILE_ON_BAT = "low-power";
+          CPU_ENERGY_PERF_POLICY_ON_AC = "";
+          CPU_ENERGY_PERF_POLICY_ON_BAT = "";
+          CPU_ENERGY_PERF_POLICY_ON_SAV = "";
+
+          PLATFORM_PROFILE_ON_AC = "performance";
+          PLATFORM_PROFILE_ON_BAT = "balanced"; # "low-power"
+          PLATFORM_PROFILE_ON_SAV = "low-power";
+
+          RUNTIME_PM_ON_AC = "";
+          RUNTIME_PM_ON_BAT = "";
+          RUNTIME_PM_ON_SAV = "";
+          # опционально, чтобы не прижимало при отключении зарядки:
 
           # Экономия энергии на шине PCIe (Критично!)
           # PCIE_ASPM_ON_BAT = "powersave";
@@ -134,14 +147,16 @@
           # Диски
           DISK_IOSCHED = "none"; # Для NVMe планировщик не нужен
 
+          # Wi-Fi: не включать энергосбережение адаптера (rtw89 LPS bug)
+          WIFI_PWR_ON_AC = "n";
+          WIFI_PWR_ON_BAT = "n";
+
           # Радиомодули (отключаем Bluetooth, если не нужен в пути)
           # DEVICES_TO_DISABLE_ON_STARTUP = "bluetooth";
         };
       };
       tlp.pd.enable = true;
       power-profiles-daemon.enable = false;
-
-      nix-serve.enable = true;
 
       immich = {
         enable = true;
@@ -170,7 +185,6 @@
         targets.genericLinux.enable = true;
 
         localModules = {
-          anki.enable = true;
           bitwarden.enable = true;
           dms.enable = true;
           firefox.enable = true;

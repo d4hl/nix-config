@@ -6,12 +6,13 @@ DEFAULT_SESSION="workspace"
 DIRS=(
     "Documents/"
     "Documents/typst"
-    "Documents/projects/coop"
-    "Documents/projects/forks"
-    "Documents/projects/lessons"
-    "Documents/projects/personal"
-    "Documents/projects/tests"
-    "Documents/projects/work"
+    "Projects/coop"
+    "Projects/forks"
+    "Projects/lessons"
+    "Projects/personal"
+    "Projects/tests"
+    "Projects/work"
+    "Projects/ai"
 )
 
 EXTRA=(
