@@ -30,7 +30,7 @@
       nil
       nixfmt
       # python
-      basedpyright
+      ty
       ruff
       # qml
       kdePackages.qtdeclarative
