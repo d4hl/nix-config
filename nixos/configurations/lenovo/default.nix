@@ -231,6 +231,10 @@
 
     documentation.man.cache.enable = false; # disable fish cache generation
     programs = {
+      appimage = {
+        binfmt = true;
+        enable = true;
+      };
       corectrl.enable = true;
       fish.enable = true;
       happ = {
