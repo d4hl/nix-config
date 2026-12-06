@@ -74,6 +74,7 @@ let
       #ai
       opencode
       pi-coding-agent
+      codex
     ];
 
     networking = with pkgs; [
@@ -143,6 +144,7 @@ let
       winetricks
       lutris
       hydralauncher
+      inputs.polyMc.packages.${stdenv.hostPlatform.system}.default
     ];
 
     virtualization = with pkgs; [
