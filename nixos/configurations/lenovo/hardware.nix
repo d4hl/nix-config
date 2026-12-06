@@ -67,6 +67,7 @@
       # RAM (~15.3 GiB), из-за чего ComfyUI упирается в OOM. Единица — страницы 4 KiB.
       # amdgpu.gttsize устарел, актуальный параметр — ttm.pages_limit.
       "ttm.pages_limit=6291456" # 24 GiB
+      "amdgpu.abmlevel=0"
     ];
     resumeDevice = "/dev/nixos/swap";
     blacklistedKernelModules = [ "ideapad_laptop" ];
