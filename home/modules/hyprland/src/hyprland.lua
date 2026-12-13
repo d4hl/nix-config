@@ -41,7 +41,7 @@ local configs = {
             output   = "eDP-1",
             mode     = "2880x1800@120",
             scale    = 1.5,
-            bitdepth = 8,
+            bitdepth = 10,
             cm       = "srgb",
         },
     },
@@ -169,7 +169,7 @@ hl.config({
         inactive_opacity = 1.0,
         fullscreen_opacity = 1.0,
         shadow = {
-            enabled = true,
+            enabled = false,
             range = 50,
             render_power = 4,
             offset = { 1, 1 },
@@ -208,7 +208,7 @@ hl.config({
 
     input = {
         kb_layout = "us, ru",
-        kb_options = "grp:alt_shift_toggle",
+        kb_options = "grp:alt_space_toggle",
         follow_mouse = 1,
         sensitivity = 0,
         repeat_delay = 300,

@@ -34,7 +34,6 @@
         libxkbcommon
         libxrandr
         libxshmfence
-        libz
         nspr
         nss
         pango

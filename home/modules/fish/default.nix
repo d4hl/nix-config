@@ -150,6 +150,7 @@ in
       '';
       shellAliases = {
         vi = "nvim";
+        lg = "lazygit";
 
         gl = "git log --all --graph --pretty=format:'%C(blue)%h %C(white)%an %C(green)%ar %C(auto) %D%n%s%n'";
         gs = "git status --short";

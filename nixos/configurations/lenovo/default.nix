@@ -159,8 +159,8 @@
       power-profiles-daemon.enable = false;
 
       immich = {
-        enable = true;
-        host = "0.0.0.0";
+        enable = false;
+        host = "100.64.0.1";
       };
     };
 
@@ -231,6 +231,7 @@
 
     documentation.man.cache.enable = false; # disable fish cache generation
     programs = {
+      amnezia-vpn.enable = true;
       appimage = {
         binfmt = true;
         enable = true;

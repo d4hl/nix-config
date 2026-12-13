@@ -12,12 +12,16 @@ let
   categoryPackages = {
     cli = with pkgs; [
       bat
+      cava
       cloc
       fastfetch
       file
       jq
       lsof
+      matugen
+      tldr
       tree
+      yazi
 
       #archiving
       bzip2
@@ -39,11 +43,11 @@ let
       age
       sops
 
+      #nix
       comma
-      tldr
-      matugen
-      vault-bin
-      cava
+      nix-index
+      nix-search-cli
+      nix-output-monitor
     ];
 
     programming = with pkgs; [
@@ -58,13 +62,9 @@ let
       uv
 
       #devops
-      terraform
       ansible
-
-      #nix
-      nix-index
-      nix-search-cli
-      nix-output-monitor
+      terraform
+      vault-bin
 
       #kubernetes
       k9s
@@ -96,6 +96,7 @@ let
 
     desktop-essentials = with pkgs; [
       file-roller
+      gthumb
       imv
       inputs.helium.packages.${stdenv.hostPlatform.system}.default
       kdePackages.filelight

@@ -13,6 +13,7 @@ DIRS=(
     "Projects/tests"
     "Projects/work"
     "Projects/ai"
+    "Projects/codex"
 )
 
 EXTRA=(
