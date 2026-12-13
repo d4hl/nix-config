@@ -1,0 +1,8 @@
+[Sound Theme]
+Name=Windows 95
+Comment=Microsoft Windows 95 sound scheme
+Inherits=freedesktop
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

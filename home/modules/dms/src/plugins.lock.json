@@ -1,10 +1,23 @@
 {
   "lockfileVersion": 1,
   "plugins": {
+    "activateLinux": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "activateLinux",
+      "commit": "30841c817c152bda1c969e0b91d034ccc9a75b86"
+    },
+    "batteryOSD": {
+      "repo": "https://github.com/notsopreety/batteryOSD",
+      "commit": "170730fa798d0760662c32a17d98467b46ee02c7"
+    },
     "dankKDEConnect": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankKDEConnect",
-      "commit": "e774a9756f2a50499c37a5513f28bee4ebe81d73"
+      "commit": "a8a508bc371e7c3f2c7862d8840b88cf5c63978f"
+    },
+    "lidguard": {
+      "repo": "https://github.com/d4hl/lidguard",
+      "commit": "bdddcb75affa516f8e81fe75d420498a72c0feb2"
     },
     "wallpaperCarousel": {
       "repo": "https://github.com/motor-dev/wallpaperCarousel",

@@ -1,0 +1,8 @@
+[Sound Theme]
+Name=Keysounds
+Comment=Keyboard-sound-effects error scheme (metal pipe drop)
+Inherits=freedesktop
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

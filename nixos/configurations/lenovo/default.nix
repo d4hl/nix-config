@@ -187,6 +187,7 @@
         localModules = {
           bitwarden.enable = true;
           dms.enable = true;
+          soundTheme.name = "win95";
           firefox.enable = true;
           fish.enable = true;
           ghostty.enable = true;

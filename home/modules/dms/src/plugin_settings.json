@@ -1,10 +1,26 @@
 {
   "dankKDEConnect": {
-    "enabled": true
+    "enabled": true,
+    "selectedDeviceId": "f3943c66c9084c76a23e19ceabaa0287"
   },
   "wallpaperCarousel": {
     "enabled": true,
     "borderWidth": 3,
-    "overlayOpacity": 80
+    "overlayOpacity": 80,
+    "cornerRadius": 0,
+    "expandSelected": "false"
+  },
+  "lidGuard": {
+    "enabled": true,
+    "guardActive": false
+  },
+  "lidguard": {
+    "enabled": true
+  },
+  "batteryOSD": {
+    "enabled": true
+  },
+  "activateLinux": {
+    "enabled": true
   }
 }
