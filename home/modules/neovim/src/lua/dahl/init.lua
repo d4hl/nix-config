@@ -18,7 +18,10 @@ local function make_transparent()
 		'EndOfBuffer',
 	}
 	for _, group in ipairs(groups) do
-		vim.api.nvim_set_hl(0, group, { bg = 'NONE', ctermbg = 'NONE' })
+		local highlight = vim.api.nvim_get_hl(0, { name = group, link = false })
+		highlight.bg = nil
+		highlight.ctermbg = nil
+		vim.api.nvim_set_hl(0, group, highlight)
 	end
 end
 
@@ -26,7 +29,7 @@ end
 vim.opt.fillchars:append({
 	eob = ' ',
 })
--- make_transparent()
+make_transparent()
 vim.api.nvim_create_autocmd('ColorScheme', {
 	callback = make_transparent,
 })

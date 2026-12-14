@@ -1,11 +1,13 @@
 [Added Associations]
+application/x-zerosize=nvim.desktop;
+audio/vnd.wave=vlc-opencda.desktop;vlc.desktop;
 
 [Default Applications]
 application/ogg=vlc.desktop
 application/pdf=sioyek.desktop
 application/x-shellscript=nvim.desktop
 application/xml=nvim.desktop
-audio/vnd.wave=org.gnome.Rhythmbox3.desktop
+audio/vnd.wave=vlc.desktop
 image/bmp=org.gnome.gthumb.desktop
 image/gif=org.gnome.gthumb.desktop
 image/jpeg=org.gnome.gthumb.desktop
@@ -51,5 +53,6 @@ x-scheme-handler/mailto=HEY.desktop
 x-scheme-handler/tg=org.telegram.desktop.desktop
 x-scheme-handler/tonsite=org.telegram.desktop.desktop
 x-scheme-handler/unknown=helium.desktop
+application/x-zerosize=nvim.desktop
 
 [Removed Associations]

@@ -9,7 +9,7 @@ cursor-style = bar
 cursor-style-blink = true
 shell-integration-features = no-cursor
 
-background = 222222
-background-opacity = 0.7
+background-opacity = 0.0
+background-blur = true
 
 confirm-close-surface = false

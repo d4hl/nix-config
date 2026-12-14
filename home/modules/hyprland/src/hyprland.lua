@@ -169,19 +169,24 @@ hl.config({
         inactive_opacity = 1.0,
         fullscreen_opacity = 1.0,
         shadow = {
-            enabled = false,
-            range = 50,
-            render_power = 4,
+            enabled = true,
+            range = 20,
+            render_power = 2,
             offset = { 1, 1 },
-            color = "#06060677",
+            color = "#00000077",
         },
         blur = {
             enabled = true,
-            size = 7,
-            passes = 3,
+            variant = "haze",
+            size = 4,
+            passes = 5,
             ignore_opacity = true,
             new_optimizations = true,
             xray = false,
+            haze = {
+                intensity = 0.499,
+                iridescence = 0.499,
+            }
         },
     },
 
