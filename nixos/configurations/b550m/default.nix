@@ -76,9 +76,11 @@
     security = {
       rtkit.enable = true;
       pki.certificateFiles = [ ../../../secrets/d4hl-root-ca.cert.pem ];
+      pam.services.login.enableGnomeKeyring = true;
     };
 
     services = {
+      dbus.packages = [ pkgs.gcr_3 ];
       displayManager.ly.enable = true;
 
       fwupd.enable = true;
@@ -178,6 +180,11 @@
           nix-index.enable = true;
           nix-index.enableFishIntegration = true;
         };
+
+        services = {
+          easyeffects.enable = true;
+          gnome-keyring.enable = true;
+        };
       };
     };
 
@@ -191,6 +198,10 @@
 
     documentation.man.cache.enable = false; # disable fish cache generation
     programs = {
+      appimage = {
+        binfmt = true;
+        enable = true;
+      };
       corectrl.enable = true;
       fish.enable = true;
       happ = {

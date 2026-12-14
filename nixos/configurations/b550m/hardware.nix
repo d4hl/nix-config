@@ -63,6 +63,9 @@ in
       # "vfio_virqfd"
     ];
     extraModulePackages = [ ];
+    extraModprobeConfig = ''
+      options snd_hda_intel power_save=0 power_save_controller=N
+    '';
 
     resumeDevice = "/dev/nvme0n1p4";
     kernelParams = [

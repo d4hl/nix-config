@@ -4,7 +4,6 @@ set -eu
 DEFAULT_SESSION="workspace"
 
 DIRS=(
-    "Documents/"
     "Documents/typst"
     "Projects/coop"
     "Projects/forks"
@@ -18,6 +17,7 @@ DIRS=(
 
 EXTRA=(
     ".config"
+    "Documents/nix-config"
 )
 
 
